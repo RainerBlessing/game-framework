@@ -1,0 +1,27 @@
+# GameFramework CMake configuration file
+
+@PACKAGE_INIT@
+
+# Find required dependencies
+find_dependency(SDL2 REQUIRED)
+find_dependency(wxWidgets REQUIRED COMPONENTS core base html)
+
+# Include framework targets
+include("${CMAKE_CURRENT_LIST_DIR}/GameFrameworkTargets.cmake")
+
+# Verify framework targets exist
+check_required_components(GameFramework)
+
+# Set framework variables for compatibility
+set(GAMEFRAMEWORK_FOUND TRUE)
+set(GAMEFRAMEWORK_VERSION "@PROJECT_VERSION@")
+set(GAMEFRAMEWORK_INCLUDE_DIRS "@CMAKE_INSTALL_FULL_INCLUDEDIR@/framework")
+set(GAMEFRAMEWORK_LIBRARIES GameFramework::Framework)
+
+# Legacy variables
+set(GameFramework_FOUND ${GAMEFRAMEWORK_FOUND})
+set(GameFramework_VERSION ${GAMEFRAMEWORK_VERSION})
+set(GameFramework_INCLUDE_DIRS ${GAMEFRAMEWORK_INCLUDE_DIRS})
+set(GameFramework_LIBRARIES ${GAMEFRAMEWORK_LIBRARIES})
+
+message(STATUS "Found GameFramework: ${GAMEFRAMEWORK_VERSION}")

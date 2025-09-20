@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Binaries
+*.exe
+*.dll
+*.lib
+*.a
+*.so
+*.o
+*.obj
+
+# IDE files
+.vscode/
+.idea/
+*.user
+
+# Generated files
+compile_commands.json
+.cache/
